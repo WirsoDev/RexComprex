@@ -81,6 +81,33 @@ class Rexcomprex:
             new_img.write(raw_file)
             return 'img saved'
         
+    
+    def pgm_rle_compressor(self):
+        # get img 2d matrix and commpress to RLE 
+
+        img_matrix = self.get_img_matriz()
+        runs = [] # save sequences of runs with occurrences
+
+        for line in img_matrix:
+            #last_pixel_value = '' # check to break the run
+            run = []
+            group = [line[0], 1]
+            
+            for pixel in line[1:]:
+                if pixel == group[0]:
+                    group = [pixel, group[1] + 1]
+                else:
+                    run.append(group)
+                    group = [pixel, 1]
+                #last_pixel_value = pixel
+            run.append(group)
+            runs.append(run)
+        return runs
+
+
+
+
+        
 
 
 

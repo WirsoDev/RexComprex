@@ -16,6 +16,6 @@ compress = Rexcomprex(pgm_imgs[1])
 if __name__ == '__main__':
     #get file type
     file_type = compress.get_img_metadata()
-    x = compress.pgm_reconstruction()
+    x = compress.pgm_rle_compressor()
 
     print(x)
