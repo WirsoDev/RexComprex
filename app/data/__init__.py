@@ -1,0 +1,1 @@
+from app.data.image_paths import PPM_IMGS, PGM_IMGS

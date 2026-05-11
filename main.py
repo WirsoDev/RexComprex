@@ -1,21 +1,20 @@
-from app import Rexcomprex
+from app import ImageParser
+from app import RLECompressor
+from app import PGMWriter
+from app.data import PGM_IMGS, PPM_IMGS
 
-pgm_imgs = [
-    './IMGS/PGM/apollonian_gasket.ascii.pgm',
-    './IMGS/PGM/baboon.ascii.pgm',
-    './IMGS/PGM/balloons.ascii.pgm',
-    './IMGS/PGM/brain_398.ascii.pgm',
-]
 
-PPM_imgs = [
-    './IMGS/PPM/sample_640×426.ppm'
-]
+parser = ImageParser(PGM_IMGS[1])
+matrix = parser.get_img_matrix()
+img_data = parser.get_img_metadata()
+img_size = parser.get_img_size()
 
-compress = Rexcomprex(pgm_imgs[1])
+rle_compressor = RLECompressor(matrix, img_data, img_size)
+#pgm_compress = rle_compressor.pgm_rle_compressor()
+
+writer = PGMWriter(matrix, img_size)
+write_pgm = writer.write_pgm_p2()
 
 if __name__ == '__main__':
-    #get file type
-    file_type = compress.get_img_metadata()
-    x = compress.pgm_rle_compressor()
-
-    print(x)
+    
+    print(write_pgm)
